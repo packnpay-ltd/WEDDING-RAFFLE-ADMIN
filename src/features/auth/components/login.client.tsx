@@ -1,5 +1,5 @@
 "use client";
-import { useActionState, useEffect } from "react";
+import { startTransition, useActionState, useEffect } from "react";
 import { ShieldCheck } from "lucide-react";
 import { login, verify } from "../actions/auth.actions";
 import { ActionForm } from "@/components/ui/action-form";
@@ -82,7 +82,18 @@ export function Login() {
             <p className="intro">
               Sign in to look after the guest list and run the draw.
             </p>
-            <form action={submit} className="stack">
+            <form
+              action={submit}
+              onSubmit={(event) => {
+                // Dispatch directly to avoid React resetting the form on error.
+                event.preventDefault();
+                if (pending) return;
+
+                const data = new FormData(event.currentTarget);
+                startTransition(() => submit(data));
+              }}
+              className="stack"
+            >
               <label>
                 Email address
                 <Input

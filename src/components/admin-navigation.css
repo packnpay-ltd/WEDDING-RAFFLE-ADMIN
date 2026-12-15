@@ -48,6 +48,14 @@
   margin-top: auto;
   padding-top: 22px;
 }
+.mobile-sidebar .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .mobile-sidebar .nav {
   margin-block: 16px 28px;
 }

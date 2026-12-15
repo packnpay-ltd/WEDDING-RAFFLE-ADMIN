@@ -23,6 +23,7 @@ import {
   Trophy,
   Users,
   Menu,
+  Tags,
   X,
 } from "lucide-react";
 import { logout } from "@/features/auth";
@@ -30,6 +31,7 @@ import { logout } from "@/features/auth";
 const links = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
   { href: "/entries", label: "Guest entries", icon: Users },
+  { href: "/osusu", label: "Osusu discounts", icon: Tags },
   { href: "/draw", label: "Live draw", icon: Gift },
   { href: "/prizes", label: "Prizes", icon: Ticket },
   { href: "/winners", label: "Winners", icon: Trophy },
@@ -47,10 +49,9 @@ function SidebarContent({
   return (
     <>
       <Link className="wordmark" href="/" onClick={onNavigate}>
-        The celebration
+        With love
         <small>Administration</small>
       </Link>
-      <span className="eyebrow">Desk</span>
       <nav className="nav" aria-label="Administration">
         {links.map((item) => {
           const Icon = item.icon;
@@ -76,9 +77,7 @@ function SidebarContent({
           </div>
           <div>
             <div>Event desk</div>
-            <small className="mono" style={{ color: "#f6c6b7" }}>
-              Authorised staff
-            </small>
+            <small className="mono">Authorised staff</small>
           </div>
         </div>
         <form action={logout}>
@@ -166,14 +165,15 @@ export function AdminShell({
               </SheetContent>
             </Sheet>
             <span className="eyebrow">
-              {couple || "The wedding celebration"}
-              <span style={{ padding: "0 12px", color: "#c8a96b" }}>/</span>
+              <span className="event-name">
+                {couple || "The wedding celebration"}
+              </span>
               <span data-current>{selected.label}</span>
             </span>
           </div>
           <div className="row">
             <span className="mono">
-              <span className="status-dot" />
+              <span className="status-dot" data-open={registrationOpen} />
               {registrationOpen ? "Registration open" : "Registration closed"}
             </span>
             <form action={logout} className="top-signout">
@@ -190,7 +190,6 @@ export function AdminShell({
             <span>
               The wedding celebration · With a little help from Osusu.
             </span>
-            <span>Event desk / Authorised staff only</span>
           </footer>
         </main>
       </div>

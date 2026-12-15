@@ -54,6 +54,39 @@ export function SettingsSection({ data }: { data: DashboardData }) {
           </label>
         </ActionForm>
       </div>
+      <div className="panel-body border-t border-red-200 bg-red-50/50">
+        <h3 className="text-2xl text-red-900">Reset the draw</h3>
+        <p>
+          Permanently delete all guest entries, prizes and winners, including
+          pending draws and collection records. Ticket numbering restarts at
+          R-0001. This cannot be undone.
+        </p>
+        <p className="quiet">
+          Admin accounts, wedding settings, registration status, Osusu discounts
+          and audit history are kept.
+        </p>
+        <ActionForm action={mutate} label="Reset draw and delete data">
+          <input type="hidden" name="kind" value="reset-draw" />
+          <input type="hidden" name="entries" value={data.entries.length} />
+          <input type="hidden" name="prizes" value={data.prizes.length} />
+          <input type="hidden" name="draws" value={data.draws.length} />
+          <label className="check">
+            <input type="checkbox" name="confirmed" required />I confirm
+            deletion of all entries ({data.entries.length}), prizes (
+            {data.prizes.length}) and draws ({data.draws.length}).
+          </label>
+          <label>
+            Confirm your admin password
+            <Input
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              required
+              maxLength={256}
+            />
+          </label>
+        </ActionForm>
+      </div>
     </section>
   );
 }

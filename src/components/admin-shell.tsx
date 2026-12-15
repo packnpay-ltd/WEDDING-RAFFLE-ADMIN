@@ -23,6 +23,7 @@ import {
   Trophy,
   Users,
   Menu,
+  Tags,
   X,
 } from "lucide-react";
 import { logout } from "@/features/auth";
@@ -30,6 +31,7 @@ import { logout } from "@/features/auth";
 const links = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
   { href: "/entries", label: "Guest entries", icon: Users },
+  { href: "/osusu", label: "Osusu discounts", icon: Tags },
   { href: "/draw", label: "Live draw", icon: Gift },
   { href: "/prizes", label: "Prizes", icon: Ticket },
   { href: "/winners", label: "Winners", icon: Trophy },

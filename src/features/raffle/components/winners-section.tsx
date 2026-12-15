@@ -43,7 +43,9 @@ export function WinnersSection({ data }: { data: DashboardData }) {
               </div>
             ))}
         </div>
-        {!data.draws.length && <p className="empty">No draws yet.</p>}
+        {!data.draws.some((draw) => draw.revealed) && (
+          <p className="empty">No winners revealed yet.</p>
+        )}
       </div>
     </section>
   );

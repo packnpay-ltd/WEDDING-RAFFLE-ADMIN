@@ -6,7 +6,6 @@ import Image from "next/image";
 export function PrizesSection({ data }: { data: DashboardData }) {
   return (
     <div className="grid-2 section">
-      {" "}
       <section className="panel">
         <div className="panel-head">
           <span className="eyebrow">Prize catalogue</span>
@@ -60,11 +59,14 @@ export function PrizesSection({ data }: { data: DashboardData }) {
           <h2>Prizes.</h2>
         </div>
         <div className="prize-list">
+          {!data.prizes.length && <p className="empty">No prizes yet.</p>}
           {data.prizes.map((p) => (
             <details className="prize" key={p.id}>
               <summary>
-                {p.name} · {p.quantity} available ·{" "}
-                {p.published ? "Published" : "Withdrawn"}
+                {p.name}
+                <small>
+                  {p.quantity} total · {p.published ? "Published" : "Withdrawn"}
+                </small>
               </summary>
               {p.image && (
                 <Image

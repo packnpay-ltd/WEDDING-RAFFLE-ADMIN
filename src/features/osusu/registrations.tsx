@@ -30,12 +30,15 @@ export async function Registrations() {
   return (
     <section className="panel">
       <div className="panel-head row between">
-        <h1>Osusu discount registrations</h1>
+        <div>
+          <span className="eyebrow">Osusu</span>
+          <h1>Discount registrations</h1>
+        </div>
         <span className="mono">{rows.length} registered</span>
       </div>
       {rows.length ? (
         <div className="table-wrap">
-          <table>
+          <table className="registration-table">
             <thead>
               <tr>
                 <th>Full name</th>
@@ -47,17 +50,21 @@ export async function Registrations() {
             <tbody>
               {rows.map((row) => (
                 <tr key={row.id}>
-                  <td>{row.name}</td>
-                  <td>{row.email}</td>
-                  <td>{row.phone}</td>
-                  <td>{date.format(new Date(row.created))}</td>
+                  <td data-label="Full name">{row.name}</td>
+                  <td data-label="Email">{row.email}</td>
+                  <td data-label="Phone">{row.phone}</td>
+                  <td data-label="Registered (WAT)">
+                    {date.format(new Date(row.created))}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       ) : (
-        <p className="panel-body">No guests have registered for the discount yet.</p>
+        <p className="panel-body">
+          No guests have registered for the discount yet.
+        </p>
       )}
     </section>
   );

@@ -81,7 +81,7 @@ export function Entries({ entries }: { entries: Entry[] }) {
       </div>
       {rows.length ? (
         <div className="table-wrap">
-          <table>
+          <table className="registration-table">
             <thead>
               <tr>
                 {["Ticket", "Guest", "Contact", "Note", "Submitted"].map(
@@ -94,14 +94,18 @@ export function Entries({ entries }: { entries: Entry[] }) {
             <tbody>
               {rows.map((e) => (
                 <tr key={e.id}>
-                  <td className="mono">{e.ticket}</td>
-                  <td>{e.name}</td>
-                  <td>
+                  <td data-label="Ticket" className="mono">
+                    {e.ticket}
+                  </td>
+                  <td data-label="Guest">{e.name}</td>
+                  <td data-label="Contact">
                     {e.email}
                     <small>{e.phone}</small>
                   </td>
-                  <td className="note">{e.note || "—"}</td>
-                  <td>{when(e.created)}</td>
+                  <td data-label="Note" className="note">
+                    {e.note || "—"}
+                  </td>
+                  <td data-label="Submitted">{when(e.created)}</td>
                 </tr>
               ))}
             </tbody>

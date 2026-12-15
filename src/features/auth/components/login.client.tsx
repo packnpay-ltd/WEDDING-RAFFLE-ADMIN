@@ -1,5 +1,6 @@
 "use client";
 import { startTransition, useActionState, useEffect } from "react";
+import Image from "next/image";
 import { ShieldCheck } from "lucide-react";
 import { login, verify } from "../actions/auth.actions";
 import { ActionForm } from "@/components/ui/action-form";
@@ -18,25 +19,17 @@ export function Login() {
   return (
     <div className="auth">
       <aside className="auth-brand">
-        <p className="wordmark">
-          The celebration
-          <small>Administration</small>
-        </p>
+        <Image
+          src="/wedding-portrait.jpeg"
+          alt=""
+          width={3886}
+          height={5440}
+          sizes="(max-width: 720px) 100vw, 52vw"
+          preload
+        />
         <div>
-          <span className="eyebrow">The wedding celebration</span>
-          <h1>
-            The evening,
-            <br />
-            in your care.
-          </h1>
-          <p>
-            Entries, prizes, and the live draw. Quiet tools for the people
-            running the celebration.
-          </p>
-        </div>
-        <div className="auth-footer">
-          <span className="mono">With a little help from Osusu</span>
-          <ShieldCheck size={18} />
+          <p className="wordmark">With love</p>
+          <h1>Wedding administration</h1>
         </div>
       </aside>
       <main className="auth-main">

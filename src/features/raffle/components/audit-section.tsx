@@ -23,7 +23,9 @@ export function AuditSection({ data }: { data: DashboardData }) {
       <ul className="audit-list">
         {data.audit.map((a) => (
           <li key={a.id}>
-            {when(a.created)} · {a.action} · {a.subject}
+            <strong>{a.action.replaceAll("_", " ").toLowerCase()}</strong>
+            <span>{a.subject}</span>
+            <time dateTime={a.created}>{when(a.created)}</time>
           </li>
         ))}
         {!data.audit.length && <li>No administrative actions yet.</li>}

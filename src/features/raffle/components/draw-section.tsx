@@ -4,15 +4,16 @@ import { mutate } from "../actions/raffle.actions";
 import { DrawRequest } from "./draw-request";
 export function DrawSection({ data }: { data: DashboardData }) {
   return (
-    <section className="panel">
+    <section className="panel draw-console">
       <div className="panel-head">
         <span className="eyebrow">Live draw</span>
         <h2>Run the live draw.</h2>
       </div>
       <div className="panel-body">
         <p className="lede">
-          {data.eligible} eligible tickets. Each ticket has an equal chance. A
-          winner is saved before being revealed.
+          <strong>{data.eligible} eligible tickets</strong>
+          Each ticket has an equal chance. The winner is saved before you reveal
+          them.
         </p>
         <ActionForm action={mutate} label="Start draw">
           <input type="hidden" name="kind" value="draw" />

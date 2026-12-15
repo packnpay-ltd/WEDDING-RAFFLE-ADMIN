@@ -7,7 +7,7 @@ export function DrawSection({ data }: { data: DashboardData }) {
     <section className="panel draw-console">
       <div className="panel-head">
         <span className="eyebrow">Live draw</span>
-        <h2>Run the live draw.</h2>
+        <h2>Love&apos;s lucky Draw</h2>
       </div>
       <div className="panel-body">
         <p className="lede">

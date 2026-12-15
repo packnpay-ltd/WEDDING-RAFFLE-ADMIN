@@ -49,7 +49,7 @@ export function Entries({ entries }: { entries: Entry[] }) {
     );
     const a = document.createElement("a");
     a.href = url;
-    a.download = "raffle-entries.csv";
+    a.download = "draw-entries.csv";
     a.click();
     URL.revokeObjectURL(url);
   }

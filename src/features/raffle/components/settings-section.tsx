@@ -7,7 +7,7 @@ export function SettingsSection({ data }: { data: DashboardData }) {
     <section className="panel section" id="settings">
       <div className="panel-head">
         <span className="eyebrow">The evening</span>
-        <h2>Wedding and raffle settings.</h2>
+        <h2>Wedding and draw settings.</h2>
       </div>
       <div className="panel-body">
         <ActionForm action={mutate} label="Save settings">

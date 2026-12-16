@@ -28,7 +28,7 @@ export function Login() {
           preload
         />
         <div>
-          <p className="wordmark">With love</p>
+          <p className="wordmark">Ashley &amp; Ifuneya</p>
           <h1>Wedding administration</h1>
         </div>
       </aside>

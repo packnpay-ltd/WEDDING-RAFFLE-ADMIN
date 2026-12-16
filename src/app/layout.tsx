@@ -21,7 +21,7 @@ const script = Italianno({
 const sans = Libre_Franklin({ subsets: ["latin"], variable: "--body-font" });
 
 export const metadata: Metadata = {
-  title: "Wedding administration",
+  title: "Ashley & Ifuneya | Wedding administration",
   description: "A special celebration, with a little help from Osusu.",
 };
 

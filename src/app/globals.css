@@ -329,7 +329,7 @@ label select {
 }
 
 .auth-brand .wordmark {
-  font-size: clamp(4rem, 8vw, 8rem);
+  font-size: clamp(2.5rem, 5.8vw, 7rem);
 }
 
 .auth-main {
@@ -385,6 +385,7 @@ label select {
 }
 
 .sidebar .wordmark {
+  font-size: 2.1rem;
   margin: 0 12px 32px;
   padding-bottom: 24px;
   border-bottom: 1px solid #ffffff28;
@@ -1089,7 +1090,7 @@ td:first-child {
     inset: 10px;
   }
   .auth-brand .wordmark {
-    font-size: 3.5rem;
+    font-size: clamp(2.5rem, 13vw, 4.5rem);
   }
   .event-name {
     display: none;

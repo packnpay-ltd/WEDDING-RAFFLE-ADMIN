@@ -25,7 +25,7 @@ export async function api(path: string, body?: unknown, token?: string) {
       },
     );
   } catch {
-    throw new Error("The raffle service is unavailable. Please try again.");
+    throw new Error("The wedding service is unavailable. Please try again.");
   }
   const data = await response.json();
   if (!response.ok)

@@ -32,7 +32,7 @@ const links = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
   { href: "/entries", label: "Guest entries", icon: Users },
   { href: "/osusu", label: "Osusu discounts", icon: Tags },
-  { href: "/draw", label: "Live draw", icon: Gift },
+  { href: "/draw", label: "Love's lucky Draw", icon: Gift },
   { href: "/prizes", label: "Prizes", icon: Ticket },
   { href: "/winners", label: "Winners", icon: Trophy },
   { href: "/settings", label: "Settings", icon: Settings2 },
@@ -49,7 +49,7 @@ function SidebarContent({
   return (
     <>
       <Link className="wordmark" href="/" onClick={onNavigate}>
-        With love
+        Ashley &amp; Ifuneya
         <small>Administration</small>
       </Link>
       <nav className="nav" aria-label="Administration">

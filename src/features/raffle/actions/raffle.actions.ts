@@ -35,6 +35,15 @@ export async function mutate(_: FormState, data: FormData): Promise<FormState> {
     } else if (kind === "reveal" || kind === "collect") {
       path = `/draws/${encodeURIComponent(String(data.get("id")))}/${kind}`;
       body = {};
+    } else if (kind === "reset-draw") {
+      path = "/admin/reset-draw";
+      body = {
+        password: data.get("password"),
+        confirmed: data.get("confirmed") === "on",
+        entries: Number(data.get("entries")),
+        prizes: Number(data.get("prizes")),
+        draws: Number(data.get("draws")),
+      };
     } else if (kind === "settings") {
       path = "/settings";
       body = {
@@ -47,6 +56,11 @@ export async function mutate(_: FormState, data: FormData): Promise<FormState> {
     } else throw new Error("Unknown action");
     await api(path, body, token);
     revalidatePath("/", "layout");
+    if (kind === "reset-draw")
+      return {
+        ok: true,
+        message: "Draw reset. Ticket numbering starts at R-0001.",
+      };
     return {
       ok: true,
       message:

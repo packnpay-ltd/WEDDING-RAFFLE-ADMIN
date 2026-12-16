@@ -67,7 +67,7 @@ export function OverviewSection({ data }: { data: DashboardData }) {
         </Link>
         <Link href="/settings">
           <Ticket size={20} aria-hidden />
-          Raffle settings
+          Draw settings
           <ArrowRight size={16} aria-hidden />
         </Link>
       </div>
